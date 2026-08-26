@@ -61,8 +61,13 @@
                     </p>
 
                     <div class="flex gap-4">
-                        <button class="flex-1 py-5 bg-[#f53003] hover:bg-[#ff4433] rounded-2xl font-bold transition-all shadow-xl shadow-[#f53003]/20">Buy Now</button>
-                        <button class="px-8 py-5 glass hover:bg-white/10 rounded-2xl font-bold transition-all border border-white/10">Add to Wishlist</button>
+                        <a href="{{ route('payment.page', $book) }}" class="flex-1">
+                            <button type="button" class="w-full py-5 bg-[#f53003] hover:bg-[#ff4433] rounded-2xl font-bold transition-all shadow-xl shadow-[#f53003]/20">Buy Now</button>
+                        </a>
+                        <form action="{{ route('wishlist.add', $book) }}" method="POST" class="inline-block">
+                            @csrf
+                            <button type="submit" class="px-8 py-5 glass hover:bg-white/10 rounded-2xl font-bold transition-all border border-white/10">Add to Wishlist</button>
+                        </form>
                     </div>
                 </div>
 
@@ -70,7 +75,7 @@
                 <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
                     <div class="w-full max-w-[400px] aspect-[3/4] glass rounded-3xl p-2 rotate-3 hover:rotate-0 transition-all duration-700 shadow-2xl">
                         @if($book->cover_image)
-                            <img src="{{ asset('storage/' . ltrim($book->cover_image, '/')) }}" class="w-full h-full object-cover rounded-[20px]" alt="{{ $book->title }}">
+                            <img src="{{ app(\App\Services\FirebaseService::class)->publicUrl($book->cover_image) }}" class="w-full h-full object-cover rounded-[20px]" alt="{{ $book->title }}">
                         @else
                             <div class="w-full h-full rounded-[20px] bg-gradient-to-br from-[#1b1b18] to-black flex items-center justify-center p-12 text-center relative border border-white/5">
                                 <div class="flex flex-col">

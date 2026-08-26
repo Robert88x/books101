@@ -3,19 +3,18 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Book;
+use App\Services\FirebaseBookService;
+use App\Services\FirebaseService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class BookController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(FirebaseBookService $books)
     {
-        $books = Book::latest()->paginate(10);
-        return view('admin.books.index', compact('books'));
+        return view('admin.books.index', ['books' => $books->paginate()]);
     }
 
     public function create()
@@ -23,7 +22,7 @@ class BookController extends Controller
         return view('admin.books.create');
     }
 
-    public function store(Request $request)
+    public function store(Request $request, FirebaseService $firebase, FirebaseBookService $books)
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
@@ -35,22 +34,23 @@ class BookController extends Controller
         ]);
 
         if ($request->hasFile('cover_image')) {
-            $path = $request->file('cover_image')->store('covers', 'public');
-            $validated['cover_image'] = $path;
+            $validated['cover_image'] = $firebase->upload($request->file('cover_image'));
         }
 
-        Book::create($validated);
+        $books->create($validated);
 
         return redirect()->route('admin.books.index')->with('success', 'Book created successfully.');
     }
 
-    public function edit(Book $book)
+    public function edit(string $book, FirebaseBookService $books)
     {
+        $book = $books->findOrFail($book);
         return view('admin.books.edit', compact('book'));
     }
 
-    public function update(Request $request, Book $book)
+    public function update(Request $request, string $book, FirebaseService $firebase, FirebaseBookService $books)
     {
+        $bookModel = $books->findOrFail($book);
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'author' => 'required|string|max:255',
@@ -62,24 +62,25 @@ class BookController extends Controller
 
         if ($request->hasFile('cover_image')) {
             // Delete old image if exists
-            if ($book->cover_image) {
-                Storage::disk('public')->delete($book->cover_image);
+            if ($bookModel->cover_image) {
+                $firebase->delete($bookModel->cover_image);
             }
-            $path = $request->file('cover_image')->store('covers', 'public');
-            $validated['cover_image'] = $path;
+            $validated['cover_image'] = $firebase->upload($request->file('cover_image'));
         }
 
-        $book->update($validated);
+        $books->update($book, $validated);
 
         return redirect()->route('admin.books.index')->with('success', 'Book updated successfully.');
     }
 
-    public function destroy(Book $book)
+    public function destroy(string $book, FirebaseService $firebase, FirebaseBookService $books)
     {
-        if ($book->cover_image) {
-            Storage::disk('public')->delete($book->cover_image);
+        $bookModel = $books->findOrFail($book);
+
+        if ($bookModel->cover_image) {
+            $firebase->delete($bookModel->cover_image);
         }
-        $book->delete();
+        $books->delete($book);
 
         return redirect()->route('admin.books.index')->with('success', 'Book deleted successfully.');
     }

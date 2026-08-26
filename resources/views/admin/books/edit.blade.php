@@ -19,7 +19,7 @@
                                 <span class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-white/20 mb-4">Current Cover Art</span>
                                 <div class="w-48 h-64 bg-gray-50 dark:bg-white/5 rounded-[32px] overflow-hidden shadow-2xl border border-gray-100 dark:border-white/10 p-1">
                                     @if($book->cover_image)
-                                        <img src="{{ asset('storage/' . ltrim($book->cover_image, '/')) }}" class="w-full h-full object-cover rounded-[28px]" alt="Current Cover">
+                                        <img src="{{ app(\App\Services\FirebaseService::class)->publicUrl($book->cover_image) }}" class="w-full h-full object-cover rounded-[28px]" alt="Current Cover">
                                     @else
                                         <div class="w-full h-full flex items-center justify-center text-gray-400 dark:text-white/10 text-xs text-center p-8">No artwork uploaded</div>
                                     @endif

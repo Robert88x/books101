@@ -55,7 +55,8 @@
     </head>
     <body class="bg-[#f3f4f6] dark:bg-[#050505] text-gray-900 dark:text-white antialiased min-h-screen"
           x-data="{ 
-            isDark: document.documentElement.classList.contains('dark') 
+                        isDark: document.documentElement.classList.contains('dark'),
+                        avatarSitting: false
           }"
           @theme-changed.window="isDark = $event.detail === 'dark'">
         
@@ -68,9 +69,9 @@
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 relative px-6">
             <!-- Theme Toggle Button -->
             <div class="absolute top-8 right-8">
-                <button @click="toggleTheme()" class="p-3 rounded-2xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-500 dark:text-white/50 hover:text-black dark:hover:text-white transition-all shadow-xl">
-                    <svg x-show="!isDark" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                    <svg x-show="isDark" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-cloak><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                <button @click="toggleTheme()" class="p-3 rounded-2xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-500 dark:!text-white hover:text-black dark:hover:!text-white transition-all shadow-xl">
+                    <svg x-show="!isDark" class="w-5 h-5 dark:!text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg x-show="isDark" class="w-5 h-5 dark:!text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-cloak><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
                 </button>
             </div>
 

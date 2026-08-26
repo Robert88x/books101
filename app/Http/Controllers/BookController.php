@@ -4,19 +4,18 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use App\Models\Book;
+use App\Services\FirebaseBookService;
 
 class BookController extends Controller
 {
-    public function index()
+    public function index(FirebaseBookService $books)
     {
-        $books = Book::all();
-        return view('welcome', compact('books'));
+        return view('welcome', ['books' => collect($books->all())]);
     }
 
-    public function show($id)
+    public function show($id, FirebaseBookService $books)
     {
-        $book = Book::findOrFail($id);
+        $book = $books->findOrFail($id);
         return view('books.show', compact('book'));
     }
 }

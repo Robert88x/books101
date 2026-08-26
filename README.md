@@ -1,3 +1,28 @@
+
+### Firebase backend
+
+The application uses the Firebase Admin SDK for Firebase Authentication, Cloud Firestore, and Firebase Storage. The PHP `grpc` extension is required by the Firestore client. Install PHP 8.2+, Composer, and gRPC, then run:
+
+```bash
+composer update
+```
+
+Verify that gRPC is enabled before using Firestore:
+
+```bash
+php -m | grep grpc
+```
+
+Create a Firebase project with Authentication (Email/Password), Firestore, and Storage enabled. Download its service-account JSON outside the repository and configure these values in `.env`:
+
+```dotenv
+FIREBASE_CREDENTIALS=/absolute/path/to/firebase-service-account.json
+FIREBASE_PROJECT_ID=your-firebase-project-id
+FIREBASE_STORAGE_BUCKET=your-firebase-project-id.firebasestorage.app
+FIREBASE_WEB_API_KEY=your-firebase-web-api-key
+```
+
+Never commit the service-account JSON or expose its private key. Firebase Storage is used for book cover uploads; authentication and Firestore migration should be completed before removing the existing database migrations.
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
