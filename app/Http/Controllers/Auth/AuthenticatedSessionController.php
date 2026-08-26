@@ -34,7 +34,8 @@ class AuthenticatedSessionController extends Controller
             $user->notify(new UserLoggedInNotification($request->ip(), $request->userAgent()));
         }
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->intended(route('dashboard', absolute: false))
+            ->with('success', 'Welcome back to Books101.');
     }
 
     /**
@@ -48,6 +49,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect('/')->with('success', 'You have been signed out successfully.');
     }
 }

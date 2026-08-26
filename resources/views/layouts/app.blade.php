@@ -103,6 +103,8 @@
             <main class="relative z-10">
                 {{ $slot }}
             </main>
+
+            <x-app-notifications />
         </div>
     </body>
 </html>

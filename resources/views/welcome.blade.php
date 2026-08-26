@@ -394,5 +394,6 @@
             });
         </script>
 
+        <x-app-notifications />
     </body>
 </html>

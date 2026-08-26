@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'Books101 | Premium Library') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -56,6 +56,7 @@
     <body class="bg-[#f3f4f6] dark:bg-[#050505] text-gray-900 dark:text-white antialiased min-h-screen"
           x-data="{ 
                         isDark: document.documentElement.classList.contains('dark'),
+                        avatarSmiling: false,
                         avatarSitting: false
           }"
           @theme-changed.window="isDark = $event.detail === 'dark'">
@@ -87,5 +88,7 @@
                 </div>
             </div>
         </div>
+
+        <x-app-notifications />
     </body>
 </html>

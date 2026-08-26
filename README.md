@@ -82,3 +82,6 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## To Run The App terminal;
+/opt/homebrew/opt/php@8.4/bin/php -d opcache.enable_cli=0 artisan serve --port=8001
